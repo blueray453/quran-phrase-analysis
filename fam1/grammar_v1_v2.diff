@@ -1,0 +1,7 @@
+Files quran-grammar-annotation/README.md and quran-grammar-annotation-v2/README.md differ
+Files quran-grammar-annotation/docs/SCHEMA.md and quran-grammar-annotation-v2/docs/SCHEMA.md differ
+Only in quran-grammar-annotation-v2/output: sequences
+Files quran-grammar-annotation/run_all.sh and quran-grammar-annotation-v2/run_all.sh differ
+Only in quran-grammar-annotation-v2/src: generate_sequences.py
+Files quran-grammar-annotation/src/queries.py and quran-grammar-annotation-v2/src/queries.py differ
+Only in quran-grammar-annotation-v2/src: sequence_engine.py

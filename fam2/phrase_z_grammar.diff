@@ -1,0 +1,25 @@
+Files quran-phrase-analysis-z/README.md and quran-phrase-analysis-grammar/README.md differ
+Only in quran-phrase-analysis-grammar/data: Quranic
+Only in quran-phrase-analysis-grammar/data: ayah-lemma.db
+Only in quran-phrase-analysis-grammar/data: ayah-root.db
+Only in quran-phrase-analysis-grammar/data: ayah-stem.db
+Only in quran-phrase-analysis-grammar/data: quranic-corpus-morphology-0.4.txt
+Only in quran-phrase-analysis-grammar/data: word-lemma.db
+Only in quran-phrase-analysis-grammar/data: word-root.db
+Only in quran-phrase-analysis-grammar/data: word-stem.db
+Only in quran-phrase-analysis-grammar: docs
+Files quran-phrase-analysis-z/requirements.txt and quran-phrase-analysis-grammar/requirements.txt differ
+Only in quran-phrase-analysis-grammar/results: db-audit.json
+Only in quran-phrase-analysis-grammar/results: exact-diacritics
+Files quran-phrase-analysis-z/results/indopak-nastaleeq-wbw-normalized.json and quran-phrase-analysis-grammar/results/indopak-nastaleeq-wbw-normalized.json differ
+Files quran-phrase-analysis-z/results/quran-coverage-by-surah.csv and quran-phrase-analysis-grammar/results/quran-coverage-by-surah.csv differ
+Files quran-phrase-analysis-z/results/quran-greedy-order-phrases-only.csv and quran-phrase-analysis-grammar/results/quran-greedy-order-phrases-only.csv differ
+Files quran-phrase-analysis-z/results/quran-greedy-order-words-and-phrases.csv and quran-phrase-analysis-grammar/results/quran-greedy-order-words-and-phrases.csv differ
+Files quran-phrase-analysis-z/results/quran-phrases-annotation.json and quran-phrase-analysis-grammar/results/quran-phrases-annotation.json differ
+Files quran-phrase-analysis-z/results/quran-phrases.csv and quran-phrase-analysis-grammar/results/quran-phrases.csv differ
+Only in quran-phrase-analysis-grammar/results: representation-comparison.csv
+Only in quran-phrase-analysis-grammar/results: summary.json
+Files quran-phrase-analysis-z/run_all.sh and quran-phrase-analysis-grammar/run_all.sh differ
+Files quran-phrase-analysis-z/src/analyze.py and quran-phrase-analysis-grammar/src/analyze.py differ
+Only in quran-phrase-analysis-grammar/src: compare_representations.py
+Files quran-phrase-analysis-z/src/normalize.py and quran-phrase-analysis-grammar/src/normalize.py differ
