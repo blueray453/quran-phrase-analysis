@@ -1,0 +1,815 @@
+.
+├── OpenRouter Chat Mon Dec 07 2026.md
+├── PROJECT-HANDOFF-z.md
+├── PROJECT-HANDOFF.md
+├── Quran_Annotation_Platform___merged_input_output_spec.docx
+├── indopak-nastaleeq-wbw-normalized.json
+├── quran-annotations-bangla-full-chatgpt-final-books
+│   ├── PROJECT_PACKAGE_README.txt
+│   ├── Quranic_Arabic_Complete_Grammar_and_Frequency_Analysis.docx
+│   ├── Quranic_Arabic_Complete_Grammar_and_Frequency_Analysis.pdf
+│   ├── Quranic_Arabic_Curriculum_Irab_Case_and_Mood_Addendum.docx
+│   ├── Quranic_Arabic_Curriculum_Irab_Case_and_Mood_Addendum.pdf
+│   ├── Quranic_Arabic_Data_Analysis.xlsx
+│   ├── Quranic_Arabic_Frequency_CSV_Pack
+│   │   ├── 01a_phrase_span_type_frequency_available.csv
+│   │   ├── 01b_teaching_phrase_pattern_frequency_template.csv
+│   │   ├── 01c_phrase_function_frequency_template.csv
+│   │   ├── 01d_masaq_word_role_frequency_not_phrase_function.csv
+│   │   ├── 02a_ism_four_properties_reference_and_status.csv
+│   │   ├── 02b_ism_occurrence_features_output_schema.csv
+│   │   ├── 02c_ism_case_frequency_qac_crosscheck_only.csv
+│   │   ├── 02d_ism_definiteness_qac_partial_only.csv
+│   │   ├── 02e_ism_property_value_frequency_template.csv
+│   │   ├── 03a_sample_ayah_phrase_chunks_al_fatiha.csv
+│   │   ├── 03b_ayah_phrase_chunking_rules.csv
+│   │   ├── 03c_full_quran_ayah_phrase_chunk_output_schema.csv
+│   │   ├── 04a_fiil_properties_frequency.csv
+│   │   ├── 04b_fiil_feature_bundle_frequency.csv
+│   │   ├── 04c_fiil_property_reference.csv
+│   │   ├── 04d_fiil_mood_frequency_imperfect_only.csv
+│   │   ├── README_methodology.md
+│   │   ├── analysis_summary.txt
+│   │   ├── dataset_mapping_coverage.csv
+│   │   ├── nahw_all_masaq_roles.csv
+│   │   ├── nahw_constituent_frequency_qac.csv
+│   │   ├── nahw_constituents_complete_qac.csv
+│   │   ├── nahw_relationship_complete_qac.csv
+│   │   ├── qac_nominal_case_frequency.csv
+│   │   ├── qac_nominal_state_frequency.csv
+│   │   ├── qac_pos_frequency.csv
+│   │   ├── sarf_derived_noun_frequency.csv
+│   │   ├── sarf_explicit_pattern_annotations.csv
+│   │   ├── sarf_verb_aspect_frequency.csv
+│   │   ├── sarf_verb_feature_bundle_frequency.csv
+│   │   ├── sarf_verb_form_frequency.csv
+│   │   ├── sarf_verb_gender_frequency.csv
+│   │   ├── sarf_verb_mood_frequency.csv
+│   │   ├── sarf_verb_number_frequency.csv
+│   │   ├── sarf_verb_person_frequency.csv
+│   │   ├── sarf_verb_voice_frequency.csv
+│   │   ├── vocabulary_lemma_frequency.csv
+│   │   ├── vocabulary_lemma_frequency_qac.csv
+│   │   ├── vocabulary_root_frequency.csv
+│   │   ├── vocabulary_root_frequency_qac.csv
+│   │   ├── vocabulary_stem_frequency.csv
+│   │   └── vocabulary_surface_frequency.csv
+│   ├── Quranic_Arabic_Irab_Case_and_Mood_Analysis.xlsx
+│   ├── Quranic_Arabic_Phrase_Chunk_Dataset
+│   │   ├── BUILD_INFO.txt
+│   │   ├── README.md
+│   │   ├── SOURCES_AND_ALIGNMENT.md
+│   │   ├── data_sources
+│   │   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   │   ├── quran-phrases-annotation.json
+│   │   │   └── quran-phrases-exact-diacritics-annotation.json
+│   │   ├── docs
+│   │   │   └── CHUNK_SCHEMA.md
+│   │   ├── examples
+│   │   │   └── select_chunks.py
+│   │   ├── output
+│   │   │   ├── csv
+│   │   │   │   ├── curriculum_concept_map.csv
+│   │   │   │   ├── data_dictionary.csv
+│   │   │   │   ├── dataset_summary.csv
+│   │   │   │   ├── grammatical_chunk_pattern_frequency.csv
+│   │   │   │   ├── quran_chunk_curriculum_links.csv
+│   │   │   │   ├── quran_chunk_hierarchy.csv
+│   │   │   │   ├── quran_chunk_members.csv
+│   │   │   │   ├── quran_chunk_occurrences.csv
+│   │   │   │   ├── quran_chunk_type_frequency.csv
+│   │   │   │   ├── quran_dependency_edges.csv
+│   │   │   │   ├── repeated_lexical_chunk_occurrences.csv
+│   │   │   │   ├── repeated_lexical_chunk_types.csv
+│   │   │   │   ├── six_core_phrase_pattern_summary.csv
+│   │   │   │   ├── source_alignment_audit.csv
+│   │   │   │   ├── source_manifest.csv
+│   │   │   │   └── teacher_review_queue.csv
+│   │   │   └── reports
+│   │   │       ├── curriculum_alignment_and_chunk_dataset.docx
+│   │   │       └── curriculum_alignment_and_chunk_dataset.pdf
+│   │   ├── requirements.txt
+│   │   ├── run_pipeline.py
+│   │   └── scripts
+│   │       ├── build_curriculum_audit_report.py
+│   │       ├── build_phrase_chunk_dataset.py
+│   │       └── validate_outputs.py
+│   ├── Quranic_Arabic_Quantitative_Ism_Feature_Distributions.docx
+│   ├── Quranic_Arabic_Quantitative_Ism_Feature_Distributions.pdf
+│   ├── Quranic_Arabic_Reproducible_Analysis
+│   │   ├── PIPELINE_TEST_RESULTS.md
+│   │   ├── PROJECT_FILE_MANIFEST.sha256
+│   │   ├── README.md
+│   │   ├── SOURCES_AND_LICENSES.md
+│   │   ├── data_sources
+│   │   │   ├── SOURCE_FILE_MANIFEST.csv
+│   │   │   ├── grammar
+│   │   │   │   ├── CALemmaLexicon.csv
+│   │   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   │   ├── CAPoS.csv
+│   │   │   │   ├── CARootLexicon.csv
+│   │   │   │   ├── ConstituentsTags.csv
+│   │   │   │   ├── MASAQ.csv
+│   │   │   │   ├── Quranic.csv
+│   │   │   │   ├── RelLabels.csv
+│   │   │   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   │   │   ├── word-lemma.db
+│   │   │   │   ├── word-root.db
+│   │   │   │   └── word-stem.db
+│   │   │   └── quran-script
+│   │   │       └── wbw
+│   │   │           └── uthmani-wbw.json
+│   │   ├── output
+│   │   │   ├── csv
+│   │   │   │   ├── 00_delivery_status.csv
+│   │   │   │   ├── 01a_phrase_span_type_frequency_available.csv
+│   │   │   │   ├── 01b_teaching_phrase_pattern_frequency_template.csv
+│   │   │   │   ├── 01c_phrase_function_frequency_template.csv
+│   │   │   │   ├── 01d_masaq_word_role_frequency_not_phrase_function.csv
+│   │   │   │   ├── 02a_ism_four_properties_reference_and_status.csv
+│   │   │   │   ├── 02b_ism_occurrence_features_output_schema.csv
+│   │   │   │   ├── 02c_ism_case_frequency_qac_crosscheck_only.csv
+│   │   │   │   ├── 02d_ism_definiteness_qac_partial_only.csv
+│   │   │   │   ├── 02e_ism_property_value_frequency_template.csv
+│   │   │   │   ├── 03a_sample_ayah_phrase_chunks_al_fatiha.csv
+│   │   │   │   ├── 03b_ayah_phrase_chunking_rules.csv
+│   │   │   │   ├── 03c_full_quran_ayah_phrase_chunk_output_schema.csv
+│   │   │   │   ├── 04a_fiil_properties_frequency.csv
+│   │   │   │   ├── 04b_fiil_feature_bundle_frequency.csv
+│   │   │   │   ├── 04c_fiil_property_reference.csv
+│   │   │   │   ├── 04d_fiil_mood_frequency_imperfect_only.csv
+│   │   │   │   ├── 10_traditional_grammar_architecture.csv
+│   │   │   │   ├── 11_ism_four_properties_complete_taxonomy.csv
+│   │   │   │   ├── 12_ism_property_frequency_status.csv
+│   │   │   │   ├── 13_phrase_construction_taxonomy.csv
+│   │   │   │   ├── 14_phrase_function_taxonomy_masaq.csv
+│   │   │   │   ├── 15_available_source_phrase_span_frequency.csv
+│   │   │   │   ├── 16_verb_feature_frequency_combined.csv
+│   │   │   │   ├── 17_vocabulary_coverage_summary.csv
+│   │   │   │   ├── 18_vocabulary_surface_coverage_thresholds.csv
+│   │   │   │   ├── 19_phrase_frequency_data_status.csv
+│   │   │   │   ├── 20_ism_feature_frequency_gaps.csv
+│   │   │   │   ├── 22_qac_interrogative_conditional_ambiguous_pool.csv
+│   │   │   │   ├── 22_sources_provenance_and_licensing.csv
+│   │   │   │   ├── 22a_qac_interrogative_conditional_ambiguous_summary.csv
+│   │   │   │   ├── 22b_qac_interrogative_conditional_token_review.csv
+│   │   │   │   ├── 23_qac_ism_pos_distribution.csv
+│   │   │   │   ├── 24_qac_ism_case_distribution.csv
+│   │   │   │   ├── 24_qac_ism_definiteness_state_distribution.csv
+│   │   │   │   ├── 24_qac_ism_gender_distribution.csv
+│   │   │   │   ├── 24_qac_ism_number_distribution.csv
+│   │   │   │   ├── 25_qac_ism_gender_marked_subset.csv
+│   │   │   │   ├── 25_qac_ism_number_marked_subset.csv
+│   │   │   │   ├── 26_qac_ism_pool_comparison.csv
+│   │   │   │   ├── 27_qac_ism_definiteness_evidence_distribution.csv
+│   │   │   │   ├── 28_qac_ism_definiteness_marker_overlap.csv
+│   │   │   │   ├── 29_qac_ism_case_distribution_summary.csv
+│   │   │   │   ├── 30_masaq_ism_pos_tag_distribution.csv
+│   │   │   │   ├── 31_masaq_ism_family_distribution.csv
+│   │   │   │   ├── 32_masaq_ism_declineability_labels.csv
+│   │   │   │   ├── 33_masaq_ism_case_mood_labels.csv
+│   │   │   │   ├── 34_masaq_ism_case_marker_labels.csv
+│   │   │   │   ├── 35_masaq_ism_possessive_construct.csv
+│   │   │   │   ├── 36_masaq_ism_family_by_case_mood.csv
+│   │   │   │   ├── 36_masaq_ism_family_by_declinability.csv
+│   │   │   │   ├── 36_masaq_ism_family_by_possessive_construct.csv
+│   │   │   │   ├── 37_masaq_ism_definiteness_marker_coverage.csv
+│   │   │   │   ├── 38_ism_source_population_and_scope.csv
+│   │   │   │   ├── 39_qac_ism_definiteness_evidence_by_pos.csv
+│   │   │   │   ├── 40_masaq_ism_family_by_case_marker.csv
+│   │   │   │   ├── 41_masaq_ism_jussive_annotation_review.csv
+│   │   │   │   ├── 42_qac_ism_feature_annotation_coverage.csv
+│   │   │   │   ├── README_COMPLETE_ANALYSIS.txt
+│   │   │   │   ├── README_Methodology_and_Limitations.txt
+│   │   │   │   ├── dataset_mapping_coverage.csv
+│   │   │   │   ├── frequency_build_summary.json
+│   │   │   │   ├── nahw_all_masaq_roles.csv
+│   │   │   │   ├── nahw_constituent_frequency_qac.csv
+│   │   │   │   ├── nahw_constituents_complete_qac.csv
+│   │   │   │   ├── nahw_relationship_complete_qac.csv
+│   │   │   │   ├── qac_nominal_case_frequency.csv
+│   │   │   │   ├── qac_nominal_state_frequency.csv
+│   │   │   │   ├── qac_pos_frequency.csv
+│   │   │   │   ├── reproduction_summary.json
+│   │   │   │   ├── sarf_derived_noun_frequency.csv
+│   │   │   │   ├── sarf_explicit_pattern_annotations.csv
+│   │   │   │   ├── sarf_verb_aspect_frequency.csv
+│   │   │   │   ├── sarf_verb_feature_bundle_frequency.csv
+│   │   │   │   ├── sarf_verb_form_frequency.csv
+│   │   │   │   ├── sarf_verb_gender_frequency.csv
+│   │   │   │   ├── sarf_verb_number_frequency.csv
+│   │   │   │   ├── sarf_verb_person_frequency.csv
+│   │   │   │   ├── sarf_verb_voice_frequency.csv
+│   │   │   │   ├── summary.json
+│   │   │   │   ├── vocabulary_lemma_frequency.csv
+│   │   │   │   ├── vocabulary_root_frequency.csv
+│   │   │   │   ├── vocabulary_stem_frequency.csv
+│   │   │   │   └── vocabulary_surface_frequency.csv
+│   │   │   └── reports
+│   │   │       ├── complete_analysis_report.docx
+│   │   │       ├── complete_analysis_report.pdf
+│   │   │       ├── quantitative_ism_report.docx
+│   │   │       └── quantitative_ism_report.pdf
+│   │   ├── reference_tables
+│   │   │   ├── 01b_teaching_phrase_pattern_frequency_template.csv
+│   │   │   ├── 01c_phrase_function_frequency_template.csv
+│   │   │   ├── 02a_ism_four_properties_reference_and_status.csv
+│   │   │   ├── 02b_ism_occurrence_features_output_schema.csv
+│   │   │   ├── 02e_ism_property_value_frequency_template.csv
+│   │   │   ├── 03a_sample_ayah_phrase_chunks_al_fatiha.csv
+│   │   │   ├── 03b_ayah_phrase_chunking_rules.csv
+│   │   │   ├── 03c_full_quran_ayah_phrase_chunk_output_schema.csv
+│   │   │   ├── 04a_fiil_properties_frequency.csv
+│   │   │   ├── 04c_fiil_property_reference.csv
+│   │   │   ├── 10_traditional_grammar_architecture.csv
+│   │   │   ├── 11_ism_four_properties_complete_taxonomy.csv
+│   │   │   ├── 13_phrase_construction_taxonomy.csv
+│   │   │   ├── 14_phrase_function_taxonomy_masaq.csv
+│   │   │   ├── REFERENCE_FILE_MANIFEST.csv
+│   │   │   └── nahw_all_masaq_roles.csv
+│   │   ├── requirements.txt
+│   │   ├── run_pipeline.py
+│   │   └── scripts
+│   │       ├── build_compatibility_csvs.py
+│   │       ├── build_frequency_csvs.py
+│   │       ├── build_ism_csvs.py
+│   │       ├── build_reports_from_csvs.py
+│   │       └── validate_outputs.py
+│   ├── Quranic_Arabic_Studio_Grammar_Architecture_Phrase_Analysis_v2.docx
+│   ├── Quranic_Arabic_Studio_Grammar_Architecture_Phrase_Analysis_v2.pdf
+│   ├── Quranic_Arabic_Studio_Revised_Curriculum_and_Product_Plan.docx
+│   ├── Quranic_Arabic_Studio_Revised_Curriculum_and_Product_Plan.pdf
+│   ├── Quranic_Sarf_Nahw_Frequency.xlsx
+│   └── Quranic_Vocabulary_Frequency.xlsx
+├── quran-annotations-bangla-full-claude-final
+│   ├── README.md
+│   ├── data
+│   │   ├── CHECKSUMS.sha256
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   └── RelLabels.csv
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── QUESTIONS.md
+│   │   ├── SCHEMA.md
+│   │   ├── examples
+│   │   │   ├── ayah-67-15.json
+│   │   │   ├── sentence-crossing-ayah.json
+│   │   │   ├── word-merged-treebank-word.json
+│   │   │   └── word-split-across-sentences.json
+│   │   ├── plain-language-guide.md
+│   │   ├── study-and-linguist-tables-guide.md
+│   │   └── verb-and-counting-tables-guide.md
+│   ├── output
+│   │   ├── analysis
+│   │   │   ├── quran-derived-form-summary.csv
+│   │   │   ├── quran-derived-forms-words.csv
+│   │   │   ├── quran-frequency-functions.csv
+│   │   │   ├── quran-frequency-lemmas.csv
+│   │   │   ├── quran-frequency-particles.csv
+│   │   │   ├── quran-frequency-pos.csv
+│   │   │   ├── quran-frequency-roots.csv
+│   │   │   ├── quran-root-form-summary.csv
+│   │   │   ├── quran-verb-form-occurrences.csv
+│   │   │   ├── quran-verb-form-summary.csv
+│   │   │   ├── quran-verb-form-words.csv
+│   │   │   ├── source-lists
+│   │   │   │   ├── segments-pos-differs-from-v04.csv
+│   │   │   │   ├── sentences-crossing-ayah.csv
+│   │   │   │   ├── sentences-prefix-only-fragments.csv
+│   │   │   │   ├── words-merged-in-treebank.csv
+│   │   │   │   ├── words-split-across-sentences.csv
+│   │   │   │   └── words-text-normalized-incomplete.csv
+│   │   │   └── tables-report-05_analysis.json
+│   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   ├── lexicon
+│   │   │   ├── quran-affixes.csv
+│   │   │   ├── quran-function-words.csv
+│   │   │   ├── quran-hapax-lemmas.csv
+│   │   │   ├── quran-hapax-roots.csv
+│   │   │   ├── quran-noun-features.csv
+│   │   │   ├── quran-pronouns-summary.csv
+│   │   │   ├── quran-pronouns.csv
+│   │   │   ├── quran-proper-nouns.csv
+│   │   │   ├── quran-root-families.csv
+│   │   │   ├── quran-special-groups.csv
+│   │   │   ├── quran-surface-forms.csv
+│   │   │   ├── quran-verb-paradigms.csv
+│   │   │   └── tables-report-07_lexicon_tables.json
+│   │   ├── memorization-order
+│   │   │   ├── exact-diacritics
+│   │   │   │   ├── quran-greedy-order-phrases-3plus.csv
+│   │   │   │   ├── quran-greedy-order-phrases-only.csv
+│   │   │   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   │   │   └── quran-greedy-order-words-only.csv
+│   │   │   ├── quran-greedy-order-ayahs.csv
+│   │   │   ├── quran-greedy-order-function-labels-and-sequences.csv
+│   │   │   ├── quran-greedy-order-function-sequences-3plus.csv
+│   │   │   ├── quran-greedy-order-function-sequences-5plus.csv
+│   │   │   ├── quran-greedy-order-function-sequences-only.csv
+│   │   │   ├── quran-greedy-order-lemmas-content-words.csv
+│   │   │   ├── quran-greedy-order-lemmas.csv
+│   │   │   ├── quran-greedy-order-phrases-3plus.csv
+│   │   │   ├── quran-greedy-order-phrases-only.csv
+│   │   │   ├── quran-greedy-order-pos-labels-and-sequences.csv
+│   │   │   ├── quran-greedy-order-pos-sequences-3plus.csv
+│   │   │   ├── quran-greedy-order-pos-sequences-5plus.csv
+│   │   │   ├── quran-greedy-order-pos-sequences-only.csv
+│   │   │   ├── quran-greedy-order-roots.csv
+│   │   │   ├── quran-greedy-order-surahs.csv
+│   │   │   ├── quran-greedy-order-verbs.csv
+│   │   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   │   ├── quran-greedy-order-words-only.csv
+│   │   │   ├── tables-report-06_phrases.json
+│   │   │   └── tables-report-09_reading_tables.json
+│   │   ├── phrases
+│   │   │   ├── exact-diacritics
+│   │   │   │   ├── quran-coverage-by-surah.csv
+│   │   │   │   ├── quran-phrases-annotation.json
+│   │   │   │   ├── quran-phrases.csv
+│   │   │   │   └── summary.json
+│   │   │   ├── quran-coverage-by-surah.csv
+│   │   │   ├── quran-phrases-annotation.json
+│   │   │   ├── quran-phrases.csv
+│   │   │   ├── summary.json
+│   │   │   └── tables-report-06_phrases.json
+│   │   ├── reading
+│   │   │   ├── quran-ayah-vocabulary-load.csv
+│   │   │   ├── quran-surah-profile.csv
+│   │   │   └── tables-report-09_reading_tables.json
+│   │   ├── sequences
+│   │   │   ├── quran-function-sequences-annotation.json
+│   │   │   ├── quran-function-sequences.csv
+│   │   │   ├── quran-pos-sequences-annotation.json
+│   │   │   ├── quran-pos-sequences.csv
+│   │   │   └── sequence-analysis-report.json
+│   │   ├── syntax
+│   │   │   ├── quran-case-by-function.csv
+│   │   │   ├── quran-constituents-summary.csv
+│   │   │   ├── quran-constituents.csv
+│   │   │   ├── quran-idafa-pairs.csv
+│   │   │   ├── quran-implicit-elements-summary.csv
+│   │   │   ├── quran-implicit-elements.csv
+│   │   │   ├── quran-noun-adjective-pairs.csv
+│   │   │   ├── quran-particle-mood-government.csv
+│   │   │   ├── quran-preposition-usage.csv
+│   │   │   ├── quran-sentence-length-distribution.csv
+│   │   │   ├── quran-verb-preposition-pairs.csv
+│   │   │   ├── quran-verb-valency.csv
+│   │   │   └── tables-report-08_syntax_tables.json
+│   │   ├── tables-validation-report.json
+│   │   └── validation-report.json
+│   ├── pipeline
+│   │   ├── 01_normalize.py
+│   │   ├── 02_build_json.py
+│   │   ├── 03_validate_json.py
+│   │   ├── 04_generate_csv.py
+│   │   ├── 05_analysis.py
+│   │   ├── 06_phrases.py
+│   │   ├── 07_lexicon_tables.py
+│   │   ├── 08_syntax_tables.py
+│   │   ├── 09_reading_tables.py
+│   │   ├── 10_validate_tables.py
+│   │   ├── 11_docs.py
+│   │   └── lib
+│   │       ├── grammar_data.py
+│   │       ├── schema_map.py
+│   │       ├── sequence_engine.py
+│   │       └── study_data.py
+│   ├── plain-language-guide.md
+│   ├── queries
+│   │   ├── _common.py
+│   │   ├── _self_test.py
+│   │   ├── q01_word_meaning.py
+│   │   ├── q02_root_lemma_pos.py
+│   │   ├── q03_word_construction.py
+│   │   ├── q04_word_features.py
+│   │   ├── q05_verb_form.py
+│   │   ├── q06_phrase_membership.py
+│   │   ├── q07_word_relations.py
+│   │   ├── q08_case_explanation.py
+│   │   ├── q09_sentence_boundaries.py
+│   │   ├── q10_sentence_elements.py
+│   │   ├── q11_dependency_tree.py
+│   │   ├── q12_implicit_elements.py
+│   │   ├── q13_particles_in_sentence.py
+│   │   ├── q14_frequencies.py
+│   │   ├── q15_examples_of_construction.py
+│   │   ├── q16_verb_form_statistics.py
+│   │   ├── q17_derived_nouns.py
+│   │   ├── q18_repeated_sequences.py
+│   │   ├── q19_occurrences.py
+│   │   ├── q20_source_issues.py
+│   │   ├── q21_root_family.py
+│   │   ├── q22_verb_patterns.py
+│   │   └── q23_ayah_vocabulary.py
+│   ├── requirements.txt
+│   ├── run_all.sh
+│   ├── study-and-linguist-tables-guide.md
+│   └── verb-and-counting-tables-guide.md
+├── quran-coverage-by-surah.csv
+├── quran-grammar-annotation
+│   ├── README.md
+│   ├── data
+│   │   ├── CHECKSUMS.sha256
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   └── RelLabels.csv
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── SCHEMA.md
+│   │   └── examples
+│   │       ├── ayah-67-15.json
+│   │       ├── sentence-crossing-ayah.json
+│   │       ├── word-absent-in-treebank.json
+│   │       └── word-split-across-sentences.json
+│   ├── output
+│   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   └── validation-report.json
+│   ├── requirements.txt
+│   ├── run_all.sh
+│   ├── src
+│   │   ├── build_grammar.py
+│   │   ├── make_examples.py
+│   │   ├── queries.py
+│   │   ├── schema_map.py
+│   │   └── validate.py
+│   └── tests
+│       └── question_checks.py
+├── quran-grammar-annotation-v2
+│   ├── README.md
+│   ├── data
+│   │   ├── CHECKSUMS.sha256
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   └── RelLabels.csv
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── SCHEMA.md
+│   │   └── examples
+│   │       ├── ayah-67-15.json
+│   │       ├── sentence-crossing-ayah.json
+│   │       ├── word-absent-in-treebank.json
+│   │       └── word-split-across-sentences.json
+│   ├── output
+│   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   ├── sequences
+│   │   │   ├── quran-function-sequences-annotation.json
+│   │   │   ├── quran-function-sequences.csv
+│   │   │   ├── quran-greedy-order-function-sequences.csv
+│   │   │   ├── quran-greedy-order-pos-sequences.csv
+│   │   │   ├── quran-pos-sequences-annotation.json
+│   │   │   ├── quran-pos-sequences.csv
+│   │   │   └── sequence-analysis-report.json
+│   │   └── validation-report.json
+│   ├── requirements.txt
+│   ├── run_all.sh
+│   ├── src
+│   │   ├── build_grammar.py
+│   │   ├── generate_sequences.py
+│   │   ├── make_examples.py
+│   │   ├── queries.py
+│   │   ├── schema_map.py
+│   │   ├── sequence_engine.py
+│   │   └── validate.py
+│   └── tests
+│       └── question_checks.py
+├── quran-grammar-annotation-v3
+│   ├── README.md
+│   ├── build
+│   │   └── indopak-nastaleeq-wbw-normalized.json
+│   ├── data
+│   │   ├── CHECKSUMS.sha256
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   └── RelLabels.csv
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── QUESTIONS.md
+│   │   ├── SCHEMA.md
+│   │   └── examples
+│   │       ├── ayah-67-15.json
+│   │       ├── sentence-crossing-ayah.json
+│   │       ├── word-merged-treebank-word.json
+│   │       └── word-split-across-sentences.json
+│   ├── explained-like-im-5.md
+│   ├── output
+│   │   ├── analysis
+│   │   │   ├── analysis-report.json
+│   │   │   ├── quran-derived-form-summary.csv
+│   │   │   ├── quran-frequency-functions.csv
+│   │   │   ├── quran-frequency-lemmas.csv
+│   │   │   ├── quran-frequency-particles.csv
+│   │   │   ├── quran-frequency-pos.csv
+│   │   │   ├── quran-frequency-roots.csv
+│   │   │   ├── quran-root-form-summary.csv
+│   │   │   ├── quran-verb-form-occurrences.csv
+│   │   │   ├── quran-verb-form-summary.csv
+│   │   │   ├── quran-verb-form-words.csv
+│   │   │   └── source-lists
+│   │   │       ├── segments-pos-differs-from-v04.csv
+│   │   │       ├── sentences-crossing-ayah.csv
+│   │   │       ├── sentences-prefix-only-fragments.csv
+│   │   │       ├── words-merged-in-treebank.csv
+│   │   │       ├── words-split-across-sentences.csv
+│   │   │       └── words-text-normalized-incomplete.csv
+│   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   ├── sequences
+│   │   │   ├── quran-function-sequences-annotation.json
+│   │   │   ├── quran-function-sequences.csv
+│   │   │   ├── quran-greedy-order-function-sequences.csv
+│   │   │   ├── quran-greedy-order-pos-sequences.csv
+│   │   │   ├── quran-pos-sequences-annotation.json
+│   │   │   ├── quran-pos-sequences.csv
+│   │   │   └── sequence-analysis-report.json
+│   │   └── validation-report.json
+│   ├── pipeline
+│   │   ├── 01_normalize.py
+│   │   ├── 02_build_json.py
+│   │   ├── 03_validate_json.py
+│   │   ├── 04_generate_csv.py
+│   │   ├── 05_analysis.py
+│   │   ├── 06_docs.py
+│   │   └── lib
+│   │       ├── __pycache__
+│   │       │   └── grammar_data.cpython-313.pyc
+│   │       ├── grammar_data.py
+│   │       ├── schema_map.py
+│   │       └── sequence_engine.py
+│   ├── plain-language-guide.md
+│   ├── queries
+│   │   ├── __pycache__
+│   │   │   └── _common.cpython-313.pyc
+│   │   ├── _common.py
+│   │   ├── _self_test.py
+│   │   ├── q01_word_meaning.py
+│   │   ├── q02_root_lemma_pos.py
+│   │   ├── q03_word_construction.py
+│   │   ├── q04_word_features.py
+│   │   ├── q05_verb_form.py
+│   │   ├── q06_phrase_membership.py
+│   │   ├── q07_word_relations.py
+│   │   ├── q08_case_explanation.py
+│   │   ├── q09_sentence_boundaries.py
+│   │   ├── q10_sentence_elements.py
+│   │   ├── q11_dependency_tree.py
+│   │   ├── q12_implicit_elements.py
+│   │   ├── q13_particles_in_sentence.py
+│   │   ├── q14_frequencies.py
+│   │   ├── q15_examples_of_construction.py
+│   │   ├── q16_verb_form_statistics.py
+│   │   ├── q17_derived_nouns.py
+│   │   ├── q18_repeated_sequences.py
+│   │   ├── q19_occurrences.py
+│   │   └── q20_source_issues.py
+│   ├── requirements.txt
+│   ├── run_all.sh
+│   └── verb-and-counting-tables-guide.md
+├── quran-grammar-annotation-z
+│   ├── README.md
+│   ├── data
+│   │   ├── CHECKSUMS.sha256
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   └── RelLabels.csv
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── SCHEMA.md
+│   │   └── examples
+│   │       ├── ayah-67-15.json
+│   │       ├── sentence-crossing-ayah.json
+│   │       ├── word-absent-in-treebank.json
+│   │       └── word-split-across-sentences.json
+│   ├── output
+│   │   ├── indopak-nastaleeq-sentence-grammar-normalized.json
+│   │   ├── indopak-nastaleeq-wbw-grammar-normalized.json
+│   │   └── validation-report.json
+│   ├── requirements.txt
+│   ├── run_all.sh
+│   ├── src
+│   │   ├── build_grammar.py
+│   │   ├── make_examples.py
+│   │   ├── queries.py
+│   │   ├── schema_map.py
+│   │   └── validate.py
+│   └── tests
+│       └── question_checks.py
+├── quran-greedy-memorization-order.csv
+├── quran-greedy-order-phrases-only.csv
+├── quran-greedy-order-words-and-phrases.csv
+├── quran-phrase-analysis-final-z
+│   ├── README.md
+│   ├── data
+│   │   ├── ayah-lemma.db
+│   │   ├── ayah-root.db
+│   │   ├── ayah-stem.db
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── formulas-and-algorithms.md
+│   │   └── methods-and-results-summary.md
+│   ├── requirements.txt
+│   ├── results
+│   │   ├── db-audit.json
+│   │   ├── exact-diacritics
+│   │   │   ├── quran-coverage-by-surah.csv
+│   │   │   ├── quran-greedy-order-phrases-only.csv
+│   │   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   │   ├── quran-phrases-annotation.json
+│   │   │   ├── quran-phrases.csv
+│   │   │   └── summary.json
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── quran-coverage-by-surah.csv
+│   │   ├── quran-greedy-order-phrases-only.csv
+│   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   ├── quran-phrases-annotation.json
+│   │   ├── quran-phrases.csv
+│   │   ├── representation-comparison.csv
+│   │   └── summary.json
+│   ├── run_all.sh
+│   └── src
+│       ├── analyze.py
+│       ├── compare_representations.py
+│       └── normalize.py
+├── quran-phrase-analysis-grammar
+│   ├── README.md
+│   ├── data
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   ├── RelLabels.csv
+│   │   │   ├── convert_treebank.py
+│   │   │   └── slice
+│   │   ├── ayah-lemma.db
+│   │   ├── ayah-root.db
+│   │   ├── ayah-stem.db
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── formulas-and-algorithms.md
+│   │   └── methods-and-results-summary.md
+│   ├── requirements.txt
+│   ├── results
+│   │   ├── db-audit.json
+│   │   ├── exact-diacritics
+│   │   │   ├── quran-coverage-by-surah.csv
+│   │   │   ├── quran-greedy-order-phrases-only.csv
+│   │   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   │   ├── quran-phrases-annotation.json
+│   │   │   ├── quran-phrases.csv
+│   │   │   └── summary.json
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── quran-coverage-by-surah.csv
+│   │   ├── quran-greedy-order-phrases-only.csv
+│   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   ├── quran-phrases-annotation.json
+│   │   ├── quran-phrases.csv
+│   │   ├── representation-comparison.csv
+│   │   └── summary.json
+│   ├── run_all.sh
+│   └── src
+│       ├── analyze.py
+│       ├── compare_representations.py
+│       └── normalize.py
+├── quran-phrase-analysis-grammar-z
+│   ├── README.md
+│   ├── data
+│   │   ├── Quranic
+│   │   │   ├── CALemmaLexicon.csv
+│   │   │   ├── CAMorphFeatures.xlsx
+│   │   │   ├── CAPoS.csv
+│   │   │   ├── CARootLexicon.csv
+│   │   │   ├── ConstituentsTags.csv
+│   │   │   ├── Quranic.csv
+│   │   │   ├── RelLabels.csv
+│   │   │   ├── convert_treebank.py
+│   │   │   └── slice
+│   │   ├── ayah-lemma.db
+│   │   ├── ayah-root.db
+│   │   ├── ayah-stem.db
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   ├── indopak-nastaleeq.json
+│   │   ├── quranic-corpus-morphology-0.4.txt
+│   │   ├── word-lemma.db
+│   │   ├── word-root.db
+│   │   └── word-stem.db
+│   ├── docs
+│   │   ├── formulas-and-algorithms.md
+│   │   └── methods-and-results-summary.md
+│   ├── requirements.txt
+│   ├── results
+│   │   ├── db-audit.json
+│   │   ├── exact-diacritics
+│   │   │   ├── quran-coverage-by-surah.csv
+│   │   │   ├── quran-greedy-order-phrases-only.csv
+│   │   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   │   ├── quran-phrases-annotation.json
+│   │   │   ├── quran-phrases.csv
+│   │   │   └── summary.json
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── quran-coverage-by-surah.csv
+│   │   ├── quran-greedy-order-phrases-only.csv
+│   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   ├── quran-phrases-annotation.json
+│   │   ├── quran-phrases.csv
+│   │   ├── representation-comparison.csv
+│   │   └── summary.json
+│   ├── run_all.sh
+│   └── src
+│       ├── analyze.py
+│       ├── compare_representations.py
+│       └── normalize.py
+├── quran-phrase-analysis-z
+│   ├── README.md
+│   ├── data
+│   │   ├── indopak-nastaleeq-wbw.json
+│   │   └── indopak-nastaleeq.json
+│   ├── requirements.txt
+│   ├── results
+│   │   ├── indopak-nastaleeq-wbw-normalized.json
+│   │   ├── quran-coverage-by-surah.csv
+│   │   ├── quran-greedy-order-phrases-only.csv
+│   │   ├── quran-greedy-order-words-and-phrases.csv
+│   │   ├── quran-phrases-annotation.json
+│   │   └── quran-phrases.csv
+│   ├── run_all.sh
+│   └── src
+│       ├── analyze.py
+│       └── normalize.py
+├── quran-phrases-annotation.json
+├── quran-phrases.csv
+├── quran_repeated_phrases.csv
+└── tree.txt
+
+104 directories, 709 files
