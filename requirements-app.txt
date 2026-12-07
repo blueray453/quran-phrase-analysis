@@ -1,0 +1,2 @@
+# Optional UI dependencies; install after requirements.txt
+streamlit>=1.35,<2

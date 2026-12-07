@@ -1,0 +1,5 @@
+# Byte-for-byte expected SHA-256 values regenerated from canonical Quranic.csv.
+# These values were compared with the three unique Frequency CSV Pack snapshots.
+322840b44d45069d83261df9700d293b542f4b6a92b964e4fe4ae71245464e4c  sarf_verb_mood_frequency.csv
+a5e5741405eaf840235a62a932b2dfe2aa327fab071a3945b8f498fab9c8b839  vocabulary_lemma_frequency_qac.csv
+d426b54b2747d333644f7ad7d91f88904d3aa141accee1bf793db4a4e4f0bc97  vocabulary_root_frequency_qac.csv
