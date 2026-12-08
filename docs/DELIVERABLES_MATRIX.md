@@ -14,7 +14,7 @@ The publishing layer generates the document, workbook and PDF release from the c
 | Lexicon tables | `output/lexicon/` | `pipeline/08_lexicon_tables.py` | Regenerated |
 | Syntax tables | `output/syntax/` | `pipeline/09_syntax_tables.py` | Regenerated |
 | Reading and memorization tables | `output/reading/`, `output/memorization-order/` | `pipeline/10_reading_tables.py` | Regenerated |
-| QAC/MASAQ/QUL frequency package | `output/frequency/csv/` | `modules/reproducible_analysis/` | Rebuilt from canonical input tree; 82 CSVs including 3 unique historical tables |
+| QAC/MASAQ/QUL frequency package | `output/frequency/csv/` | `modules/reproducible_analysis/` | Rebuilt from canonical input tree; 81 distinct CSVs after removing one byte-identical alias; includes 3 unique historical tables |
 | Phrase chunk tables (16 CSVs) | `output/chunks/csv/` | `modules/phrase_chunks/` | Regenerated and validated |
 | Coverage rankings/curves/study plan | `output/coverage/` | `modules/coverage_planner/coverage_planner.py` | Reimplemented from supplied specification; not original planner source |
 | Book documents (5 DOCX) | `output/publishing/docx/` | `publishing/generate_documents.py` + `publishing/templates/docx/*.docx` | Generated from editable authored masters; dynamic tables refreshed for 4 of 5 books; narrative-only architecture book is emitted from its editable master |

@@ -39,6 +39,13 @@ python3 modules/coverage_planner/coverage_planner.py \
 
 The pipeline is intentionally fail-fast: a stage failure stops the requested build. Large analytical stages can take several minutes and require substantial free disk space.
 
+
+## Included generated-output snapshot
+
+This full-release archive includes the generated analytical `build/` and `output/` trees, not just source code and publishing files. In particular, it includes the canonical grammar JSON layers, phrase annotations and phrase CSVs (normalized and exact-diacritics), representation audit files, sequence JSON/CSVs, morphology/frequency analysis, lexicon, syntax, reading, memorization-order, 81 distinct QAC/MASAQ/QUL frequency CSVs, 16 chunk CSVs, coverage rankings/JSON/HTML, validation reports, and all generated DOCX/PDF/XLSX publishing deliverables.
+
+`output/OUTPUT_MANIFEST.csv` inventories each generated file with its relative path, byte size and SHA-256. Run `./run_all.sh` to regenerate the full tree. Reference/taxonomy CSVs and methodology README files appear under `output/frequency/csv/` as relative symbolic links to their one canonical copy under `data/reference/` or `docs/`; they remain accessible at the expected output paths without duplicate file storage. The generated trees remain ignored by `.gitignore` for ordinary source-oriented Git commits; they are included in this full-release archive so the supplied outputs are immediately available after extraction. The current snapshot contains 241 output files (191 CSV, 27 JSON, 8 DOCX, 8 PDF, 4 XLSX, 2 TXT and 1 HTML) plus the normalized WBW JSON under `build/`.
+
 ## Pipeline
 
 | Stage | Purpose | Principal outputs |
@@ -82,7 +89,7 @@ Key populations are intentionally separate:
 - QUL: Uthmani WBW surface vocabulary and word-to-lemma/root/stem mappings.
 - MASAQ: separate syntactic-role annotations.
 
-Their counts and percentages are not interchangeable and must not be added together. The Reproducible Analysis module recreates the 79 CSVs found in its archived output directory plus the three unique CSV tables from the earlier Frequency CSV Pack (82 CSVs total), along with companion JSON summaries and methodology notes. Its output namespace labels these source-specific tables accordingly.
+Their counts and percentages are not interchangeable and must not be added together. The Reproducible Analysis module recreates the 79 CSVs found in its archived output directory plus the three unique CSV tables from the earlier Frequency CSV Pack. One of the 79 names was a byte-identical alias of another SARF feature-bundle table, so the consolidated package writes 78 non-duplicate current tables plus the three historical-only tables: 81 distinct frequency CSV files total, alongside companion JSON summaries and methodology notes. Its output namespace labels these source-specific tables accordingly.
 
 ## Publishing deliverables
 
@@ -122,7 +129,7 @@ The five book DOCX files are written to `output/publishing/docx/`; the two analy
 - `modules/coverage_planner/`: coverage ranking/curve/study-plan implementation (CLI).
 - `app/streamlit_app.py`: optional settings UI, ranked tables, data-quality view and coverage curves.
 - `queries/`: 23 word, grammar, syntax, frequency and reading query scripts.
-- `output/`: generated and regenerable analytical outputs (ignored by Git except `.gitkeep`); the release archive includes the final `output/publishing/` bundle.
+- `output/`: complete generated analytical and publishing outputs (ignored by Git by default, but included in the full-release archive); `output/OUTPUT_MANIFEST.csv` inventories each generated file.
 - `publishing/templates/docx/`: five editable authored narrative masters used by the DOCX generator.
 - `publishing/blueprints/workbook_static_sheets.json`: original static workbook teaching/reference content; all data sheets are regenerated from canonical tables.
 - `docs/`: consolidated docs, source lineage notes (including retained original ChatGPT module READMEs, build notes, and historical checksums), licenses, schemas and methodology.

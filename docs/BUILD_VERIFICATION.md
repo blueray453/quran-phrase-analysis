@@ -20,12 +20,13 @@ The consolidated project was exercised against the complete uploaded archive in 
 - Stage 08: all 12 lexicon tables generated successfully.
 - Stage 09: all 12 syntax tables generated successfully.
 - Stage 10: reading profiles and memorization-order tables generated successfully.
-- Stage 11: Reproducible Analysis validation passed. The generated CSV inventory contains the 79 CSV filenames in the archived Reproducible Analysis output plus the three unique historical Frequency CSV Pack files (82 total). The three historical files matched their recorded SHA-256 baselines. Two DOCX reports were generated.
+- Stage 11: Reproducible Analysis validation passed. The frequency output contains 81 non-duplicate CSV files: the consolidated 79-name source inventory (with one byte-identical legacy alias removed) plus the three unique historical Frequency CSV Pack outputs, with one duplicate-content alias excluded. The three historical-only files matched their recorded SHA-256 baselines. Two DOCX reports were generated.
 - Stage 12: all 16 phrase/chunk CSV tables passed the module validator; the curriculum/chunk DOCX report was generated.
 - Stage 13: Coverage Planner generated 17 ranked dimensions and passed its output checks for 77,432 word rows.
-- Stage 14: core output validation passed all 53 checks; phrase audit, frequency inventory, legacy hashes, Reproducible Analysis, phrase chunk and coverage validations passed.
+- Stage 14: core output validation passed all 53 checks; phrase audit, 81-file frequency inventory, three legacy hashes, Reproducible Analysis, 16 phrase-chunk tables and 17-dimension coverage validations passed.
 - Stage 15 (initial publishing pass): generated the five book DOCX, four XLSX and five book PDFs. The five book PDF files were rendered and visually inspected; XLSX structural inspection confirmed sheet counts of 4, 9, 4 and 1, with 21,294 rows in the surface-word worksheet.
 - Stage 16: all 23 query self-tests passed.
+- The full generated-output snapshot contains 241 files under `output/` (191 CSV, 27 JSON, 8 DOCX, 8 PDF, 4 XLSX, 2 TXT and 1 HTML) plus the 10.3 MiB normalized WBW build file. `output/OUTPUT_MANIFEST.csv` lists SHA-256 and byte size for all 241 generated artifacts across `build/` and `output/`.
 
 
 ## Important qualifications

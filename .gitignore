@@ -8,7 +8,9 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Reproducible build outputs (large and regenerable)
+# Reproducible build outputs (large and regenerable). The full-release archive
+# includes these generated results; they are ignored only in ordinary source-
+# oriented Git commits. Remove these rules to track generated results in Git.
 build/
 output/*
 !output/.gitkeep

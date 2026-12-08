@@ -67,5 +67,8 @@ def main():
         if s=='14': stage14()
         elif s=='15': stage15()
         else: run(cmd)
+        if s=='11':
+            run([PY,'tools/deduplicate_output_references.py'])
+    run([PY,'tools/build_output_manifest.py'])
     print(f'\nCompleted {len(selected)} stage(s) in {time.time()-start:,.1f}s.',flush=True)
 if __name__=='__main__': main()

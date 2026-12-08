@@ -13,7 +13,6 @@
 03b_ayah_phrase_chunking_rules.csv
 03c_full_quran_ayah_phrase_chunk_output_schema.csv
 04a_fiil_properties_frequency.csv
-04b_fiil_feature_bundle_frequency.csv
 04c_fiil_property_reference.csv
 04d_fiil_mood_frequency_imperfect_only.csv
 10_traditional_grammar_architecture.csv

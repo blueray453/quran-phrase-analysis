@@ -269,7 +269,8 @@ def build_qac_verb_and_pos(grammar_dir: Path, out: Path) -> dict:
     for rank,(bundle,n) in enumerate(sorted(bundles.items(),key=lambda kv:(-kv[1],kv[0])),1):
         cum+=n; rows.append([rank,*bundle,n,pct(n,len(verbs)),cum,pct(cum,len(verbs))])
     write_csv(out/'sarf_verb_feature_bundle_frequency.csv',['rank','form','aspect','voice','person','gender','number','imperfect_mood','frequency','percentage','cumulative_frequency','cumulative_percentage'],rows)
-    write_csv(out/'04b_fiil_feature_bundle_frequency.csv',['rank','form','aspect','voice','person','gender','number','imperfect_mood','frequency','percentage','cumulative_frequency','cumulative_percentage'],rows)
+    # The legacy numbered filename was byte-identical to the canonical SARF filename.
+    # Keep one output only to avoid duplicate deliverables.
 
     # Explicit derivational noun tags: active participle, passive participle, verbal noun.
     derived=collections.Counter()
