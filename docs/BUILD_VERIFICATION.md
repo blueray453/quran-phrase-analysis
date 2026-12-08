@@ -24,16 +24,17 @@ The consolidated project was exercised against the complete uploaded archive in 
 - Stage 12: all 16 phrase/chunk CSV tables passed the module validator; the curriculum/chunk DOCX report was generated.
 - Stage 13: Coverage Planner generated 17 ranked dimensions and passed its output checks for 77,432 word rows.
 - Stage 14: core output validation passed all 53 checks; phrase audit, frequency inventory, legacy hashes, Reproducible Analysis, phrase chunk and coverage validations passed.
-- Stage 15: generated supporting docs/examples, staged 14 curated DOCX/PDF/XLSX artifacts, generated three DOCX reports and PDF exports in the build environment.
+- Stage 15 (initial publishing pass): generated the five book DOCX, four XLSX and five book PDFs. The five book PDF files were rendered and visually inspected; XLSX structural inspection confirmed sheet counts of 4, 9, 4 and 1, with 21,294 rows in the surface-word worksheet.
 - Stage 16: all 23 query self-tests passed.
+
 
 ## Important qualifications
 
 - The original Coverage Planner `app.py`, engine, CLI and GUI were not included in the uploaded archive. The included Python CLI and Streamlit interface are reimplementations of the behavior described in the supplied merged specification, not recovered original code. The old GUI is not reproduced.
-- Not every authored book or workbook came with a source generator. Those files are retained as curated deliverables. The two Reproducible Analysis reports and the Phrase Chunk report do have generators.
+- Five authored narrative books remain editable DOCX source masters; data-backed tables are programmatically refreshed where available. Two Reproducible Analysis reports and one Phrase Chunk report are generated from current CSV outputs. Four XLSX books are generated from canonical tables and a JSON blueprint for authored static reference sheets. The final publishing set is 8 DOCX + 8 PDF + 4 XLSX.
 - Chunk tables are regenerated from canonical grammar and phrase outputs; they are validated by the supplied chunk validator. They are not claimed to be byte-identical to the frozen ChatGPT snapshots.
 - QAC, MASAQ and QUL populations remain separately named. Their token populations and percentages must not be combined as if they were one aligned corpus.
-- PDF conversion requires LibreOffice. DOCX generation does not.
+- PDF conversion requires LibreOffice. DOCX generation does not. XLSX authoring requires the `artifact_tool` runtime in the supported build environment; it is not installed by the ordinary pip requirements file. The 21,294-row Arabic vocabulary workbook has a frozen header and no whole-sheet styling due runtime instability on large Arabic sheets.
 
 ## Re-run on another machine
 
@@ -52,3 +53,18 @@ For the interactive Coverage Planner UI:
 pip install -r requirements-app.txt
 streamlit run app/streamlit_app.py
 ```
+
+
+## Final publishing inventory and post-build verification
+
+The final publishing builder includes eight DOCX documents: five authored book documents plus two Stage 11 Reproducible Analysis reports and one Stage 12 Phrase Chunk report. It converts all eight DOCX files to PDF and includes four XLSX workbooks, for a total of 20 published files.
+
+After the inventory correction:
+- The five book DOCX generators passed their table-capacity checks; generated table counts were 16/28, 1/13, 12/12, 0/33 and 4/17.
+- All three Stage 11–12 report generators completed against the archived analytical CSV outputs.
+- The revised publishing builder converted all eight DOCX files to PDF, validated all four XLSX packages, and wrote a valid 20-file SHA-256 manifest.
+- The manifest was independently rechecked: all 20 paths, byte sizes and SHA-256 digests match the packaged files.
+- All eight PDFs were text-extracted and visually inspected after rendering. Their page counts were 16, 7, 9, 17, 16, 41, 6 and 9 pages; no empty pages or replacement-glyph problems were detected. The final page of the Complete Grammar report was adjusted to keep its concluding editorial note together.
+- The full analytical pipeline was not rerun after this publishing-only correction. Stages 11 and 12 must run before Stage 15 because they create the three additional analytical DOCX reports.
+
+The DOCX table generator fails explicitly if generated data rows exceed the authored master-table capacity; it no longer silently truncates excess rows.

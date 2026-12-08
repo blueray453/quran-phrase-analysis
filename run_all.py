@@ -22,7 +22,7 @@ STAGES={
  '12': ('Phrase chunk dataset and curriculum audit', [PY,'pipeline/12_phrase_chunks.py']),
  '13': ('Coverage rankings, curves and study plan', [PY,'pipeline/13_coverage.py','--word-layer','output/indopak-nastaleeq-wbw-grammar-normalized.json','--sentence-layer','output/indopak-nastaleeq-sentence-grammar-normalized.json','--quranic-csv','data/Quranic/Quranic.csv','--out-dir','output/coverage']),
  '14': ('Validate all analytical outputs', None),
- '15': ('Generate documentation/reports and stage curated books', None),
+ '15': ('Generate documentation plus DOCX/XLSX/PDF publishing deliverables', None),
  '16': ('Run all 23 query self-tests', [PY,'queries/_self_test.py']),
 }
 
@@ -46,7 +46,7 @@ def stage14():
 
 def stage15():
     run([PY,'pipeline/15_docs.py'])
-    run([PY,'modules/reports/build_curated_reports.py'])
+    run([PY,'publishing/build_all.py'])
 
 def main():
     ap=argparse.ArgumentParser(description='Build all Quran Annotation Platform deliverables in dependency order.')

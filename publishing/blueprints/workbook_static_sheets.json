@@ -1,0 +1,373 @@
+{
+  "Quranic_Arabic_Data_Analysis.xlsx": {
+    "Notes": [
+      [
+        "Topic",
+        "Rule"
+      ],
+      [
+        "Primary vocabulary",
+        "One distinct surface form per row; frequencies over 77,432 QUL word-by-word tokens."
+      ],
+      [
+        "Lemma/root",
+        "Separate grouping reports. QUL lemma percentages use 72,510 mapped occurrences; root uses 50,298 mapped occurrences."
+      ],
+      [
+        "Sarf",
+        "Verb-form and feature reports use 19,356 QAC verb stems. Form I, active voice and indicative mood defaults applied."
+      ],
+      [
+        "Nahw QAC",
+        "103,781 dependency instances; includes link PP attachment, excludes root and NonRel metadata."
+      ],
+      [
+        "Nahw MASAQ",
+        "110,886 syntactic role annotations; distinct scheme from QAC dependency relations."
+      ],
+      [
+        "Cross-source",
+        "QUL 77,432; QAC 77,429; MASAQ 77,411 word positions. Not fully reconciled."
+      ],
+      [
+        "No Tajweed",
+        "This platform teaches Arabic language comprehension for English speakers. Tajweed and recitation training are excluded."
+      ]
+    ],
+    "Metrics": [
+      [
+        "Metric",
+        "Value",
+        "Unit"
+      ],
+      [
+        "QUL WBW word entries",
+        "77432",
+        "orthographic tokens"
+      ],
+      [
+        "Distinct surface types",
+        "21294",
+        "written forms"
+      ],
+      [
+        "Surface forms for 50%",
+        "618",
+        "forms"
+      ],
+      [
+        "Surface forms for 60%",
+        "1421",
+        "forms"
+      ],
+      [
+        "Surface forms for 70%",
+        "3124",
+        "forms"
+      ],
+      [
+        "Surface forms for 80%",
+        "6493",
+        "forms"
+      ],
+      [
+        "Surface forms for 85%",
+        "9680",
+        "forms"
+      ],
+      [
+        "Surface forms for 90%",
+        "13551",
+        "forms"
+      ],
+      [
+        "Surface forms for 95%",
+        "17423",
+        "forms"
+      ],
+      [
+        "QUL lemma mappings",
+        "72510",
+        "locations"
+      ],
+      [
+        "QUL root mappings",
+        "50298",
+        "locations"
+      ],
+      [
+        "QAC verb stems",
+        "19356",
+        "verb occurrences"
+      ],
+      [
+        "QAC Nahw relations",
+        "103781",
+        "dependency instances"
+      ],
+      [
+        "MASAQ role annotations",
+        "110886",
+        "role annotations"
+      ]
+    ]
+  },
+  "Quranic_Arabic_Irab_Case_and_Mood_Analysis.xlsx": {
+    "Worked Examples": [
+      [
+        "Arabic",
+        "Analysis",
+        "Learning point"
+      ],
+      [
+        "جَاءَ الطَّالِبُ",
+        "الطَّالِبُ: Fa‘il, Marfu‘, Dammah sign.",
+        "Noun Raf‘"
+      ],
+      [
+        "رَأَيْتُ الطَّالِبَ",
+        "الطَّالِبَ: Maf‘ul Bihi, Mansub, Fathah sign.",
+        "Noun Nasb"
+      ],
+      [
+        "مَرَرْتُ بِالطَّالِبِ",
+        "الطَّالِبِ: Majrur due to بِـ, Kasrah sign.",
+        "Noun Jarr"
+      ],
+      [
+        "لَنْ يَذْهَبَ",
+        "يَذْهَبَ: Mudari‘ Mansub after لَنْ, Fathah sign.",
+        "Verb Nasb; Fathah is sign"
+      ],
+      [
+        "لَمْ يَذْهَبْ",
+        "يَذْهَبْ: Mudari‘ Majzum after لَمْ, Sukoon sign.",
+        "Verb Jazm; Sukoon is sign"
+      ],
+      [
+        "الْمُعَلِّمُونَ / رَأَيْتُ الْمُعَلِّمِينَ / مَرَرْتُ بِالْمُعَلِّمِينَ",
+        "Sound masculine plural: Waw marks Raf‘; Ya marks Nasb/Jarr; syntax distinguishes the latter.",
+        "Letter-based case signs"
+      ],
+      [
+        "الطَّالِبَانِ / رَأَيْتُ الطَّالِبَيْنِ / مَرَرْتُ بِالطَّالِبَيْنِ",
+        "Dual: Alif marks Raf‘; Ya marks Nasb/Jarr; syntax distinguishes the latter.",
+        "Ending combinations"
+      ]
+    ],
+    "Course Map": [
+      [
+        "Unit",
+        "Learning outcomes",
+        "Key terms",
+        "Assessment"
+      ],
+      [
+        "1. Recognise the marks",
+        "Read Dammah, Fathah, Kasrah, Sukoon, Tanween and Shaddah in text.",
+        "Harakah, Sukoon, Tanween",
+        "Identify the sign; do not yet infer grammatical state from sign alone."
+      ],
+      [
+        "2. Understand I‘rab",
+        "Separate word class, syntactic role, grammatical state and visible sign.",
+        "I‘rab, Mu‘rab, Mabni",
+        "Explain why an ending can change or remain fixed."
+      ],
+      [
+        "3. Noun states",
+        "Identify Raf‘, Nasb and Jarr from role and context.",
+        "Marfu‘, Mansub, Majrur",
+        "Tag nouns in short sentences and Quranic examples."
+      ],
+      [
+        "4. Noun signs",
+        "Recognise primary signs and ending combinations across singular/dual/plurals.",
+        "Alamat Asliyyah/Far‘iyyah",
+        "Choose correct ending for case and word class."
+      ],
+      [
+        "5. Flexibility",
+        "Distinguish fully flexible, partly flexible and non-flexible words.",
+        "Munṣarif, Mamnu‘ min al-Sarf, Mabni; Mu‘rab as broad class term",
+        "Explain full vs diptote endings, fixed forms, and the broader Mu‘rab/Mabni distinction."
+      ],
+      [
+        "6. Governing structures",
+        "Connect prepositions, Idafah, nominal sentence roles and particles to state.",
+        "Harf Jarr, Mudaf, Mudaf Ilayhi, Inna, Kana",
+        "Find the governor and parse the affected noun."
+      ],
+      [
+        "7. Verb mood",
+        "Identify Mudari‘ Marfu‘, Mansub and Majzum.",
+        "Marfu‘, Mansub, Majzum",
+        "Predict mood from preceding particle."
+      ],
+      [
+        "8. Mood signs",
+        "Recognise Sukoon, Nun deletion and weak-letter deletion.",
+        "Af‘al al-Khamsah, Mu‘tal al-Akhir",
+        "Transform paired verb forms and explain the sign."
+      ],
+      [
+        "9. Integrated I‘rab",
+        "Analyse complete phrases and verses; state role, state, sign and reason.",
+        "I‘rab sentence-level",
+        "Unseen-verse parsing and explanation."
+      ]
+    ],
+    "Signs Reference": [
+      [
+        "Concept",
+        "Arabic term",
+        "Definition",
+        "Core rule",
+        "Teach with"
+      ],
+      [
+        "Raf‘",
+        "رفع",
+        "Nominative / indicative state",
+        "Noun state often marked by Dammah; imperfect verb default state often Marfu‘ unless a governing particle changes it.",
+        "Fa‘il, Mubtada, Khabar; ungoverned Mudari‘"
+      ],
+      [
+        "Nasb",
+        "نصب",
+        "Accusative / subjunctive state",
+        "Noun state often marked by Fathah; Mudari‘ becomes Mansub after relevant Nasb particles.",
+        "Maf‘ul Bihi, Ism Inna, Khabar Kana; لن / أن / كي"
+      ],
+      [
+        "Jarr",
+        "جر",
+        "Genitive state",
+        "Noun follows a preposition or is Mudaf Ilayhi; often marked by Kasrah.",
+        "Huruf al-Jarr, Idafah"
+      ],
+      [
+        "Jazm",
+        "جزم",
+        "Jussive state of imperfect verb",
+        "Mudari‘ is Majzum after Jazm particles; Sukoon is a common sign, but deletion signs also occur.",
+        "لم / لما / لام الأمر / conditionals"
+      ],
+      [
+        "Dammah",
+        "ضمة",
+        "Short u-vowel",
+        "Original/common sign of Raf‘.",
+        "مُسْلِمٌ; يَذْهَبُ"
+      ],
+      [
+        "Fathah",
+        "فتحة",
+        "Short a-vowel",
+        "Original/common sign of Nasb.",
+        "مُسْلِمًا; لَنْ يَذْهَبَ"
+      ],
+      [
+        "Kasrah",
+        "كسرة",
+        "Short i-vowel",
+        "Original/common sign of Jarr.",
+        "مُسْلِمٍ; بِالطَّالِبِ"
+      ],
+      [
+        "Sukoon",
+        "سكون",
+        "No-vowel mark",
+        "Original/common sign of Jazm on sound-final Mudari‘. Not itself a case/state.",
+        "لَمْ يَذْهَبْ"
+      ],
+      [
+        "Tanween",
+        "تنوين",
+        "Nunation / doubled short-vowel ending",
+        "Often marks indefiniteness in fully declinable singular nouns; not used in all declension classes.",
+        "مُسْلِمٌ / مُسْلِمًا / مُسْلِمٍ"
+      ],
+      [
+        "Mu‘rab",
+        "مُعْرَب",
+        "Inflecting / declinable word (broad category).",
+        "Its syntactic role determines its grammatical state; the state may be shown by an ending or be estimated. Fully declinable and diptote nouns are both Mu‘rab.",
+        "Most nouns; many imperfect verbs"
+      ],
+      [
+        "Munṣarif",
+        "مُنْصَرِف",
+        "Fully declinable noun.",
+        "Takes the normal case endings and Tanween when indefinite and otherwise eligible.",
+        "مُسْلِمٌ / مُسْلِمًا / مُسْلِمٍ"
+      ],
+      [
+        "Mamnu‘ min al-Sarf",
+        "مَمْنُوع مِنَ الصَّرْف",
+        "Diptote / partly declinable noun.",
+        "Usually has no Tanween; commonly shows Fathah in Jarr unless an applicable condition restores Kasrah.",
+        "Selected proper names and patterns"
+      ],
+      [
+        "Mabni",
+        "مَبْنِيّ",
+        "Indeclinable / built word.",
+        "Its ending does not change with grammatical role, though it still occupies a syntactic position.",
+        "Many pronouns, particles and demonstratives"
+      ]
+    ],
+    "Read Me": [
+      [
+        "Topic",
+        "Definition / interpretation"
+      ],
+      [
+        "Purpose",
+        "Explicit I‘rab, noun case and imperfect-verb mood analysis for the English-first Quranic Arabic curriculum. This workbook corrects the missing foundation in the earlier curriculum document."
+      ],
+      [
+        "Noun states",
+        "Nouns have three core states: Raf‘ (nominative), Nasb (accusative), Jarr (genitive)."
+      ],
+      [
+        "Imperfect verb states",
+        "The imperfect verb (Fi‘l Mudari‘) has three states: Marfu‘ (indicative), Mansub (subjunctive), Majzum (jussive)."
+      ],
+      [
+        "State vs sign",
+        "Raf‘/Nasb/Jarr/Jazm are grammatical states. Dammah/Fathah/Kasrah/Sukoon are signs. Sukoon is a common sign of Jazm, not a fourth noun case."
+      ],
+      [
+        "Original signs",
+        "Common original signs: Dammah for Raf‘, Fathah for Nasb, Kasrah for Jarr, Sukoon for Jazm (sound-final imperfect verbs)."
+      ],
+      [
+        "Secondary signs",
+        "Case/mood can also be shown by Alif, Waw, Ya, retention/deletion of Nun, deletion of a weak letter, Kasrah for sound feminine plural Nasb, and Fathah for diptote Jarr in applicable conditions."
+      ],
+      [
+        "QAC noun denominator",
+        "31,914 explicit nominal-case annotations: NOM/ACC/GEN only. Not every noun token is necessarily labelled in this field."
+      ],
+      [
+        "QAC verb denominator",
+        "19,356 located QAC imperfect/perfect verb-stem occurrences used for verb mood analysis; unmarked mood is treated as Indicative per QAC defaults."
+      ],
+      [
+        "MASAQ rows",
+        "157,676 dataset rows. Case_Mood and Case_Mood_Marker annotate segments/records, not one row per orthographic word."
+      ],
+      [
+        "MASAQ marker caution",
+        "Marker frequencies include different Morph_Type segments and cannot be interpreted as counts of unique Quranic word endings. Use them as annotation-frequency evidence only."
+      ],
+      [
+        "Curriculum boundary",
+        "Teach linguistic sign recognition and case/mood. Do not teach Tajweed, recitation rules or recitation evaluation."
+      ]
+    ]
+  },
+  "Quranic_Sarf_Nahw_Frequency.xlsx": {},
+  "Quranic_Vocabulary_Frequency.xlsx": {}
+}

@@ -4,7 +4,7 @@ A consolidated, reproducible project that brings together the grammar-annotation
 
 ## Quick start
 
-Requirements: Python 3.10+, `openpyxl` and `python-docx`. LibreOffice is optional for PDF exports. The optional Streamlit UI is installed with `pip install -r requirements-app.txt`.
+Requirements: Python 3.10+, `openpyxl` (for reading source workbooks) and `python-docx`. PDF export requires LibreOffice (`soffice`). XLSX authoring uses the `artifact_tool` spreadsheet runtime available in the supported build environment; it is not replaced with a different workbook library. The optional Streamlit UI is installed with `pip install -r requirements-app.txt`.
 
 ```bash
 python3 -m venv .venv
@@ -58,7 +58,7 @@ The pipeline is intentionally fail-fast: a stage failure stops the requested bui
 | 12 | Phrase/chunk dataset, curriculum links and teacher-review queue | `output/chunks/csv/`; chunk report |
 | 13 | Coverage ranks, curves, data-quality tables and study plan | `output/coverage/` |
 | 14 | Validate core tables, Reproducible Analysis, chunks and coverage outputs | validation reports and stage checks |
-| 15 | Generate question docs/examples, copy curated legacy books and export generated DOCX to PDF when LibreOffice is installed | `docs/`; `output/reports/` |
+| 15 | Generate question docs/examples and build eight DOCX reports, four XLSX workbooks and eight PDFs | `docs/`; `output/reports/`; `output/publishing/` |
 | 16 | Run the 23 query self-tests | terminal PASS/FAIL summary |
 
 ## Consolidation choices
@@ -69,7 +69,7 @@ The pipeline is intentionally fail-fast: a stage failure stops the requested bui
 - Reproducible Analysis is a separate module because it uses QAC, MASAQ and QUL source populations that must not be conflated.
 - Phrase Chunk Dataset is retained as a downstream consumer, but its source JSON files are read directly from the canonical pipeline outputs rather than duplicated as frozen inputs.
 - The three unique Frequency CSV Pack outputs are regenerated from the canonical Treebank source. Their historic SHA-256 values are kept as test expectations, not as duplicate CSV copies.
-- Original DOCX/PDF/XLSX books are preserved under `assets/curated_deliverables/` and copied to `output/reports/curated_books/`. They are preserved artifacts, not claimed to be reproducible from code where the archive contained no generator.
+- Five authored book DOCX files are retained as editable narrative masters under `publishing/templates/docx/`; their data-backed tables are refreshed from canonical outputs. Two Reproducible Analysis DOCX reports and one Phrase Chunk report are generated directly from Stage 11–12 CSV outputs. The publishing stage converts all eight DOCX reports to PDFs and rebuilds four XLSX workbooks from canonical CSV/JSON sources and a single workbook-content blueprint.
 - The Coverage Planner source application was not present in the uploaded archive. `modules/coverage_planner/coverage_planner.py` is a documented reimplementation of the behavior and outputs described in the supplied merged specification; it is not the recovered original UI/engine.
 
 ## Canonical data
@@ -84,13 +84,34 @@ Key populations are intentionally separate:
 
 Their counts and percentages are not interchangeable and must not be added together. The Reproducible Analysis module recreates the 79 CSVs found in its archived output directory plus the three unique CSV tables from the earlier Frequency CSV Pack (82 CSVs total), along with companion JSON summaries and methodology notes. Its output namespace labels these source-specific tables accordingly.
 
+## Publishing deliverables
+
+The publishing layer is part of Stage 15 and can also be run independently:
+
+```bash
+python3 publishing/build_all.py
+```
+
+It programmatically generates:
+
+- 5 book DOCX files from editable narrative masters in `publishing/templates/docx/`, refreshing data-backed tables from current pipeline outputs.
+- 2 Reproducible Analysis DOCX reports and 1 Phrase Chunk curriculum DOCX report, generated from current CSV outputs in Stages 11–12.
+- 8 PDFs by converting all 8 newly generated DOCX reports with LibreOffice.
+- 4 XLSX workbooks from current canonical analysis tables plus authored static workbook content held in `publishing/blueprints/workbook_static_sheets.json`.
+
+Workbook content is intentionally de-duplicated across the four deliverables: QUL surface-word frequencies appear only in `Quranic_Vocabulary_Frequency.xlsx`; Sarf/Nahw frequency tables appear only in `Quranic_Sarf_Nahw_Frequency.xlsx`; the Data Analysis workbook contains the QUL lemma/root tables, metrics and notes. The Irab workbook contains the QAC/MASAQ case-and-mood teaching material.
+
+The large 21,294-row Arabic surface-vocabulary workbook is streamed in batches and exported separately through `artifact_tool` to reduce runtime resource exhaustion. Its header row is frozen; full-range formatting is intentionally omitted for this large sheet because the runtime failed when formatting it.
+
+The five book DOCX files are written to `output/publishing/docx/`; the two analytical DOCX reports and chunk report remain in `output/reports/`; all eight PDFs are written to `output/publishing/pdf/`; the four XLSX workbooks are written to `output/publishing/xlsx/`. `output/publishing/publishing_manifest.json` records the 20 final-file sizes and SHA-256 digests (8 DOCX, 8 PDF, 4 XLSX). A second `workbook_source_manifest.json` fingerprints workbook inputs; unchanged workbooks are reused, while modified inputs trigger XLSX regeneration. Use `python3 publishing/build_all.py --force-workbooks` to force a rebuild. The five master DOCX files and the workbook JSON blueprint are required source assets; the generated DOCX/PDF/XLSX files are outputs, not template sources.
+
 ## Important caveats
 
 1. The uploaded archive did not contain the original Coverage Planner `app.py`, engine, CLI and GUI. The included coverage CLI is a reimplementation based on the user-provided specification. The previous UI (including GUI) is not reproduced.
-2. Some authored books and workbooks in the ChatGPT package had no associated source generator. They are preserved, not regenerated. The package does contain generators for the two Reproducible Analysis DOCX reports and the Phrase Chunk Dataset report.
-3. PDF conversion of newly generated DOCX reports requires LibreOffice (`soffice`). If not installed, DOCX files are still produced and the existing curated PDFs remain available.
+2. Five book DOCX files use editable narrative masters as source content, with data-backed tables refreshed programmatically. The two Reproducible Analysis reports and Phrase Chunk Dataset report are authored from their generators and current CSV outputs. Workbook static teaching/reference content is maintained in a JSON blueprint and data-backed sheets are rebuilt.
+3. PDF conversion of newly generated DOCX reports requires LibreOffice (`soffice`). Without it, run `python3 publishing/build_all.py --skip-pdf`; the build manifest will record zero PDFs, and DOCX/XLSX outputs will still be validated.
 4. Source licensing and redistribution terms vary by dataset. Read `docs/CHATGPT_SOURCES_AND_LICENSES.md` and preserve the supplied notices before redistribution or commercial use.
-5. The three unique legacy QAC frequency tables were regenerated against the supplied snapshots and their output hashes match the recorded baselines. The full pipeline was run and its validation stages passed in the build environment; rerun `./run_all.sh` after extraction on the target machine to verify its local environment.
+5. The three unique legacy QAC frequency tables were regenerated against the supplied snapshots and their output hashes match the recorded baselines. The full analytical pipeline passed in the build environment before the final publishing-inventory correction; the publishing layer was separately retested with all eight DOCX reports, four XLSX workbooks and eight PDFs. Rerun `./run_all.sh` after extraction to verify the full build on the target machine.
 
 ## Project map
 
@@ -101,8 +122,9 @@ Their counts and percentages are not interchangeable and must not be added toget
 - `modules/coverage_planner/`: coverage ranking/curve/study-plan implementation (CLI).
 - `app/streamlit_app.py`: optional settings UI, ranked tables, data-quality view and coverage curves.
 - `queries/`: 23 word, grammar, syntax, frequency and reading query scripts.
-- `output/`: generated and regenerable outputs (ignored by Git except `.gitkeep`).
-- `assets/curated_deliverables/`: original books/workbooks preserved as reference deliverables.
+- `output/`: generated and regenerable analytical outputs (ignored by Git except `.gitkeep`); the release archive includes the final `output/publishing/` bundle.
+- `publishing/templates/docx/`: five editable authored narrative masters used by the DOCX generator.
+- `publishing/blueprints/workbook_static_sheets.json`: original static workbook teaching/reference content; all data sheets are regenerated from canonical tables.
 - `docs/`: consolidated docs, source lineage notes (including retained original ChatGPT module READMEs, build notes, and historical checksums), licenses, schemas and methodology.
 
 ## Reproducibility notes

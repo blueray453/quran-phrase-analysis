@@ -27,7 +27,7 @@ The grammar-enabled phrase-analysis outputs and source methodology were reviewed
 - `Quranic_Arabic_Reproducible_Analysis`: source scripts, data requirements, reference tables and report generators retained as a separate module.
 - `Quranic_Arabic_Phrase_Chunk_Dataset`: source scripts and documentation retained as a module. Its build and validator were adapted to read the canonical grammar and phrase outputs directly, removing the four frozen JSON input copies.
 - `Quranic_Arabic_Frequency_CSV_Pack`: the three unique CSVs are regenerated from the canonical Treebank source. SHA-256 baselines are stored in `tests/baselines/legacy_qac_sha256.txt`, not as duplicate CSV data. Its methodology and analysis notes are retained.
-- DOCX/PDF/XLSX deliverables are preserved under `assets/curated_deliverables/` because not all had generator scripts in the uploaded sources.
+- Five authored book DOCX masters are retained as editable narrative sources under `publishing/templates/docx/`. The publishing layer regenerates those five book DOCX files and refreshes their data-backed tables, then includes the two Stage 11 Reproducible Analysis DOCX reports and the Stage 12 Phrase Chunk report. It converts all eight DOCX reports to PDFs and rebuilds four XLSX workbooks. Static workbook teaching/reference content is represented once in `publishing/blueprints/workbook_static_sheets.json`.
 
 ## Canonical data deduplication
 
@@ -47,7 +47,11 @@ One copy is held in `data/` of shared Quran text, raw WBW, QAC Treebank exports,
 - Separate QAC, MASAQ and QUL source-population frequency analysis, Ism distributions, 79 archived CSV tables plus three legacy-only CSV tables, companion summaries and DOCX report generators.
 - 16-table phrase chunk dataset, curriculum links, dependency edges and teacher review queue.
 - Coverage ranks, thresholds, curves, strict combined coverage and study plan.
-- Existing narrative books and spreadsheets as curated deliverables.
+- Five narrative book masters and workbook static teaching/reference content; generated publication files are produced under Stage 15.
+
+## Publishing revision
+
+A publishing layer was added after the analytical stages. `publishing/generate_documents.py` uses five editable DOCX masters and refreshes data-backed tables. `publishing/generate_workbooks.py` rebuilds four XLSX workbooks from current CSV/JSON sources; overlapping data tables are assigned to only one workbook. `publishing/build_all.py` converts all eight generated DOCX reports (five book documents plus three analytical reports from Stages 11–12) to PDFs and writes a SHA-256 publishing manifest. Workbook generation runs in two fresh `artifact_tool` processes (three smaller books, then the large 21,294-row Arabic surface vocabulary workbook) to avoid cumulative runtime exhaustion. One narrative-only DOCX master has no data-backed tables to refresh; its full authored content remains the source template.
 
 ## Adaptations and reimplementations
 
@@ -69,11 +73,22 @@ One copy is held in `data/` of shared Quran text, raw WBW, QAC Treebank exports,
 - Phrase Chunk Dataset: all 16 CSV tables validated against four canonical inputs.
 - Coverage Planner: 77,432 word rows and 17 dimensions passed its output checks.
 - Query library: 23/23 self-tests passed.
-- Reports: two Reproducible Analysis DOCX reports and one chunk DOCX report were generated; PDF exports were created in this environment. The 14 original DOCX/PDF/XLSX books/workbooks were copied as curated assets.
+- Publishing revision: 8 DOCX reports, 4 XLSX workbooks and 8 PDFs were generated programmatically. Five book documents use editable DOCX narrative masters, with data-backed tables refreshed from canonical outputs; three additional analytical DOCX reports are generated directly from Stage 11–12 CSV outputs. The eight PDFs are converted from those eight newly generated DOCX files. The four XLSX workbooks are built from current canonical tables and static workbook content represented in one JSON blueprint.
 
 ## Known gaps
 
 - No original Coverage Planner app/engine/CLI/GUI source was present; its logic has been reimplemented from the written specification, and its prior GUI is not retained.
-- Several books/workbooks do not have generators in the supplied archive. They are preserved as curated deliverables.
+- Authored narrative in the five book documents remains maintained in editable DOCX masters; the pipeline refreshes their data-backed tables rather than composing every narrative sentence from raw data. Static workbook teaching/reference content is maintained in the workbook blueprint.
 - Generated PDFs require LibreOffice.
 - Cross-source alignment between QAC, MASAQ and QUL is not perfectly token-aligned. The output namespaces and documentation keep their populations separate; a full explicit cross-source alignment dataset remains a future enhancement.
+
+
+## Publishing inventory correction
+
+The first publishing revision covered five authored book DOCX/PDF pairs and four XLSX workbooks. A post-release audit identified three additional reports already generated by the analytical pipeline in Stages 11–12. `publishing/build_all.py` now includes these DOCX reports in its PDF conversion and SHA-256 manifest:
+
+- `output/reports/complete_analysis_report.docx`
+- `output/reports/quantitative_ism_report.docx`
+- `output/reports/curriculum_alignment_and_chunk_dataset.docx`
+
+The complete publishing inventory is 8 DOCX + 8 PDF + 4 XLSX = 20 files. A full run of Stages 11–15 materializes the eight DOCX and PDF outputs and the four XLSX workbooks. DOCX table refresh fails on data-row overflow rather than silently truncating.
